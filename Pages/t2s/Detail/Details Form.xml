@@ -228,9 +228,9 @@
     &lt;PopupName /&gt;
     &lt;RootClasses&gt;detail-form-root&lt;/RootClasses&gt;
     &lt;PortalHomeUrl&gt;/Portals/0/&lt;/PortalHomeUrl&gt;
-    &lt;RevisionNumber&gt;2&lt;/RevisionNumber&gt;
+    &lt;RevisionNumber&gt;3&lt;/RevisionNumber&gt;
     &lt;RevisionLastChangedBy&gt;system@SelfReg7ADD088540204A6.tryplantanapp.com&lt;/RevisionLastChangedBy&gt;
-    &lt;RevisionLastChangedDate&gt;2026-07-06T10:49:48.0110620+00:00&lt;/RevisionLastChangedDate&gt;
+    &lt;RevisionLastChangedDate&gt;2026-07-14T06:53:56.4424625+00:00&lt;/RevisionLastChangedDate&gt;
   &lt;/Settings&gt;
   &lt;Actions xmlns:xsd=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;&gt;
     &lt;ActionInfo&gt;
@@ -267,7 +267,7 @@
       &lt;/Metadata&gt;
       &lt;OrderIndex&gt;2&lt;/OrderIndex&gt;
       &lt;ActionType&gt;PlantAnApp.ReadEntity.cc3e1c3c-e7ac-4081-b251-9413be445088&lt;/ActionType&gt;
-      &lt;ActionData&gt;{&quot;RecordId&quot;:&quot;[original:roles]&quot;,&quot;OutputToken&quot;:&quot;originalroles&quot;,&quot;BypassPermissions&quot;:{&quot;IsExpression&quot;:false,&quot;Expression&quot;:&quot;&quot;,&quot;Value&quot;:null}}&lt;/ActionData&gt;
+      &lt;ActionData&gt;{&quot;RecordId&quot;:&quot;[original:roles]&quot;,&quot;OutputToken&quot;:&quot;originalroles&quot;,&quot;BypassPermissions&quot;:{&quot;IsExpression&quot;:false,&quot;Expression&quot;:&quot;&quot;,&quot;Value&quot;:&quot;&quot;}}&lt;/ActionData&gt;
       &lt;IsDeleted&gt;false&lt;/IsDeleted&gt;
     &lt;/ActionInfo&gt;
     &lt;ActionInfo&gt;
