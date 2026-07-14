@@ -1,0 +1,11 @@
+{
+  "Id": 4,
+  "GlobalId": "4575e1d6-47d8-4616-8434-300f23a05d77",
+  "BuiltInEntityType": "Images",
+  "Properties": [
+    {
+      "Name": "FileName",
+      "GlobalId": "0cabb6d9-b908-4924-bf56-989bab5b13f0"
+    }
+  ]
+}

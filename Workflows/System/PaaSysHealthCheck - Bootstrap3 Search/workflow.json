@@ -1,0 +1,490 @@
+{
+  "InputFields": [],
+  "OutputFields": [
+    {
+      "Id": 53,
+      "Name": "AlertsJson",
+      "DefaultValue": "[AlertsJson=[]]",
+      "Type": "Output",
+      "InputType": "Text",
+      "EntityVersionId": null,
+      "WorkflowId": 41,
+      "ContractFieldId": null,
+      "IsDeleted": false,
+      "Required": false,
+      "Description": null,
+      "OrderIndex": 0
+    }
+  ],
+  "Id": 41,
+  "GlobalId": "b6d57ac2-0a5d-4723-86c2-a5fc9988693a",
+  "ContractId": null,
+  "ConfigGenerationGlobalId": "b6d57ac2-0a5d-4723-86c2-a5fc9988693a",
+  "EnvironmentId": 1,
+  "Name": "PaaSysHealthCheck - Bootstrap3 Search",
+  "Description": "System Workflow - HealthCheck Bootstrap3 Search",
+  "IsDebug": false,
+  "IsSystem": true,
+  "ActionList": {
+    "Id": 2556,
+    "GlobalId": "ded4f203-aef4-4b8f-a61a-77d04d2bd61c",
+    "Actions": [
+      {
+        "Id": 1742,
+        "GlobalId": "00000000-0000-0000-0000-000000000000",
+        "Description": "Find ConfigURL",
+        "ActionErrorMessage": null,
+        "ActionStackId": 2556,
+        "ActionType": "ExecuteActions",
+        "Condition": null,
+        "IsDeleted": false,
+        "IsDisabled": false,
+        "OrderIndex": 0,
+        "DiagramUID": "Activity_0a3az2a",
+        "ActionParameters": [
+          {
+            "Id": 8120,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1742,
+            "Name": "ActionList",
+            "Value": {
+              "Id": 2557,
+              "GlobalId": "eef2e45d-d662-47a4-afaf-41c8284b5fd6",
+              "Actions": [
+                {
+                  "Id": 1743,
+                  "GlobalId": "00000000-0000-0000-0000-000000000000",
+                  "Description": "get PAATabID",
+                  "ActionErrorMessage": null,
+                  "ActionStackId": 2557,
+                  "ActionType": "RunSql",
+                  "Condition": null,
+                  "IsDeleted": false,
+                  "IsDisabled": false,
+                  "OrderIndex": 0,
+                  "DiagramUID": "75f84147-9a07-4790-ba97-bcbdd0af8c69",
+                  "ActionParameters": [
+                    {
+                      "Id": 8107,
+                      "GlobalId": "00000000-0000-0000-0000-000000000000",
+                      "ActionId": 1743,
+                      "Name": "ConnectionString",
+                      "Value": null,
+                      "ActionStackId": null,
+                      "ParentParameterId": null,
+                      "IsExpression": false,
+                      "OrderIndex": 0,
+                      "LastModified": "0001-01-01T00:00:00+00:00",
+                      "LastModifiedBy": null
+                    },
+                    {
+                      "Id": 8108,
+                      "GlobalId": "00000000-0000-0000-0000-000000000000",
+                      "ActionId": 1743,
+                      "Name": "QueryTimeout",
+                      "Value": null,
+                      "ActionStackId": null,
+                      "ParentParameterId": null,
+                      "IsExpression": false,
+                      "OrderIndex": 0,
+                      "LastModified": "0001-01-01T00:00:00+00:00",
+                      "LastModifiedBy": null
+                    },
+                    {
+                      "Id": 8109,
+                      "GlobalId": "00000000-0000-0000-0000-000000000000",
+                      "ActionId": 1743,
+                      "Name": "SqlQuery",
+                      "Value": "SELECT top 1 \r\n    t.TabID,\r\n    t.TabName,\r\n    t.TabPath,\r\n    t.PortalID\r\nFROM {databaseOwner}[{objectQualifier}ModuleDefinitions] md\r\nINNER JOIN {databaseOwner}[{objectQualifier}Modules] m\r\n    ON md.ModuleDefID = m.ModuleDefID\r\nINNER JOIN {databaseOwner}[{objectQualifier}TabModules] tm\r\n    ON m.ModuleID = tm.ModuleID\r\nINNER JOIN {databaseOwner}[{objectQualifier}Tabs] t\r\n    ON tm.TabID = t.TabID\r\nWHERE md.FriendlyName = 'PlantAnAppConfiguration';",
+                      "ActionStackId": null,
+                      "ParentParameterId": null,
+                      "IsExpression": false,
+                      "OrderIndex": 0,
+                      "LastModified": "0001-01-01T00:00:00+00:00",
+                      "LastModifiedBy": null
+                    },
+                    {
+                      "Id": 8110,
+                      "GlobalId": "00000000-0000-0000-0000-000000000000",
+                      "ActionId": 1743,
+                      "Name": "OnError",
+                      "Value": {
+                        "Id": 2558,
+                        "GlobalId": "904bfe49-3c3d-4a52-8913-57d47ecb793a",
+                        "Actions": [],
+                        "IsInvalid": false
+                      },
+                      "ActionStackId": 2558,
+                      "ParentParameterId": null,
+                      "IsExpression": false,
+                      "OrderIndex": 0,
+                      "LastModified": "0001-01-01T00:00:00+00:00",
+                      "LastModifiedBy": null
+                    },
+                    {
+                      "Id": 8111,
+                      "GlobalId": "00000000-0000-0000-0000-000000000000",
+                      "ActionId": 1743,
+                      "Name": "ShowErrors",
+                      "Value": null,
+                      "ActionStackId": null,
+                      "ParentParameterId": null,
+                      "IsExpression": false,
+                      "OrderIndex": 0,
+                      "LastModified": "0001-01-01T00:00:00+00:00",
+                      "LastModifiedBy": null
+                    },
+                    {
+                      "Id": 8112,
+                      "GlobalId": "00000000-0000-0000-0000-000000000000",
+                      "ActionId": 1743,
+                      "Name": "DbConnector",
+                      "Value": {
+                        "Entry": "",
+                        "Group": "",
+                        "EntireGroup": false,
+                        "Type": "Database",
+                        "IsExpression": false,
+                        "Expression": ""
+                      },
+                      "ActionStackId": null,
+                      "ParentParameterId": null,
+                      "IsExpression": false,
+                      "OrderIndex": 0,
+                      "LastModified": "0001-01-01T00:00:00+00:00",
+                      "LastModifiedBy": null
+                    },
+                    {
+                      "Id": 8113,
+                      "GlobalId": "00000000-0000-0000-0000-000000000000",
+                      "ActionId": 1743,
+                      "Name": "BindTokens",
+                      "Value": [],
+                      "ActionStackId": null,
+                      "ParentParameterId": null,
+                      "IsExpression": false,
+                      "OrderIndex": 0,
+                      "LastModified": "0001-01-01T00:00:00+00:00",
+                      "LastModifiedBy": null
+                    },
+                    {
+                      "Id": 8114,
+                      "GlobalId": "00000000-0000-0000-0000-000000000000",
+                      "ActionId": 1743,
+                      "Name": "OutputTokenName",
+                      "Value": null,
+                      "ActionStackId": null,
+                      "ParentParameterId": null,
+                      "IsExpression": false,
+                      "OrderIndex": 0,
+                      "LastModified": "0001-01-01T00:00:00+00:00",
+                      "LastModifiedBy": null
+                    },
+                    {
+                      "Id": 8115,
+                      "GlobalId": "00000000-0000-0000-0000-000000000000",
+                      "ActionId": 1743,
+                      "Name": "ExtractColumns",
+                      "Value": [
+                        {
+                          "name": "TabID",
+                          "value": "PAATabID"
+                        }
+                      ],
+                      "ActionStackId": null,
+                      "ParentParameterId": null,
+                      "IsExpression": false,
+                      "OrderIndex": 0,
+                      "LastModified": "0001-01-01T00:00:00+00:00",
+                      "LastModifiedBy": null
+                    },
+                    {
+                      "Id": 8116,
+                      "GlobalId": "00000000-0000-0000-0000-000000000000",
+                      "ActionId": 1743,
+                      "Name": "UseTransactions",
+                      "Value": true,
+                      "ActionStackId": null,
+                      "ParentParameterId": null,
+                      "IsExpression": false,
+                      "OrderIndex": 0,
+                      "LastModified": "0001-01-01T00:00:00+00:00",
+                      "LastModifiedBy": null
+                    }
+                  ],
+                  "Parameters": {},
+                  "Metadata": {},
+                  "HasActionParameters": false
+                },
+                {
+                  "Id": 1744,
+                  "GlobalId": "00000000-0000-0000-0000-000000000000",
+                  "Description": null,
+                  "ActionErrorMessage": null,
+                  "ActionStackId": 2557,
+                  "ActionType": "ApplyTokens",
+                  "Condition": null,
+                  "IsDeleted": false,
+                  "IsDisabled": false,
+                  "OrderIndex": 1,
+                  "DiagramUID": "ed6b8bbf-014b-4c1b-9148-1b551b85bf6b",
+                  "ActionParameters": [
+                    {
+                      "Id": 8117,
+                      "GlobalId": "00000000-0000-0000-0000-000000000000",
+                      "ActionId": 1744,
+                      "Name": "TokenizeTokenNames",
+                      "Value": null,
+                      "ActionStackId": null,
+                      "ParentParameterId": null,
+                      "IsExpression": false,
+                      "OrderIndex": 0,
+                      "LastModified": "0001-01-01T00:00:00+00:00",
+                      "LastModifiedBy": null
+                    },
+                    {
+                      "Id": 8118,
+                      "GlobalId": "00000000-0000-0000-0000-000000000000",
+                      "ActionId": 1744,
+                      "Name": "RecursionCount",
+                      "Value": "1",
+                      "ActionStackId": null,
+                      "ParentParameterId": null,
+                      "IsExpression": false,
+                      "OrderIndex": 0,
+                      "LastModified": "0001-01-01T00:00:00+00:00",
+                      "LastModifiedBy": null
+                    },
+                    {
+                      "Id": 8119,
+                      "GlobalId": "00000000-0000-0000-0000-000000000000",
+                      "ActionId": 1744,
+                      "Name": "Tokens",
+                      "Value": [
+                        {
+                          "name": "ConfigURL",
+                          "value": "[NavigateURL:[PAATabID]]"
+                        }
+                      ],
+                      "ActionStackId": null,
+                      "ParentParameterId": null,
+                      "IsExpression": false,
+                      "OrderIndex": 0,
+                      "LastModified": "0001-01-01T00:00:00+00:00",
+                      "LastModifiedBy": null
+                    }
+                  ],
+                  "Parameters": {},
+                  "Metadata": {},
+                  "HasActionParameters": false
+                }
+              ],
+              "IsInvalid": false
+            },
+            "ActionStackId": 2557,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8121,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1742,
+            "Name": "OnError",
+            "Value": {
+              "Id": 2559,
+              "GlobalId": "9929545b-8488-40c3-aa0f-15462d1a9770",
+              "Actions": [],
+              "IsInvalid": false
+            },
+            "ActionStackId": 2559,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          }
+        ],
+        "Parameters": {},
+        "Metadata": {},
+        "HasActionParameters": false
+      },
+      {
+        "Id": 1745,
+        "GlobalId": "00000000-0000-0000-0000-000000000000",
+        "Description": "Run SQL Query",
+        "ActionErrorMessage": null,
+        "ActionStackId": 2556,
+        "ActionType": "RunSql",
+        "Condition": null,
+        "IsDeleted": false,
+        "IsDisabled": false,
+        "OrderIndex": 1,
+        "DiagramUID": "Activity_01zhsqo",
+        "ActionParameters": [
+          {
+            "Id": 8122,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1745,
+            "Name": "ConnectionString",
+            "Value": null,
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8123,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1745,
+            "Name": "QueryTimeout",
+            "Value": null,
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8124,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1745,
+            "Name": "SqlQuery",
+            "Value": "SELECT\r\n(\r\n    SELECT\r\n        bs.Id AS resourceId,\r\n        'Medium' AS severity,\r\n        JSON_QUERY\r\n        (\r\n            (\r\n                SELECT\r\n                    CASE\r\n                        WHEN bs.Name = 'InputTemplate'\r\n                            THEN 'Search Input Box / Template for Search Input Box'\r\n                        WHEN bs.Name = 'Template'\r\n                            THEN 'Search Results / Template for Search Results'\r\n                    END AS SearchSetting,\r\n\r\n                    CASE\r\n                        WHEN bs.Name = 'InputTemplate'\r\n                             AND bs.Value = 'PageBuilderDefaultSearchBs3'\r\n                            THEN 'PageBuilder Bootstrap 3'\r\n                        WHEN bs.Name = 'InputTemplate'\r\n                             AND bs.Value = 'default'\r\n                            THEN 'Default Bootstrap 3'\r\n                        WHEN bs.Name = 'Template'\r\n                             AND bs.Value = 'PageBuilderDefaultResultsBs3'\r\n                            THEN 'PageBuilder Bootstrap 3'\r\n                        WHEN bs.Name = 'Template'\r\n                             AND bs.Value = 'default'\r\n                            THEN 'Default Bootstrap 3'\r\n                    END AS SettingValue,\r\n\r\n                    bs.Id,\r\n                    bs.BehaviorId,\r\n                    b.Name AS BehaviorName,\r\n                    b.PortalId,\r\n                    pl.PortalName,\r\n                    bs.Name,\r\n                    bs.Value,\r\n                    'true' as paa_preventMajorUpgrades,\r\n                    @ConfigURL AS ConfigURL\r\n                FOR JSON PATH, WITHOUT_ARRAY_WRAPPER\r\n            )\r\n        ) AS properties\r\n    FROM {databaseOwner}[{objectQualifier}DnnSharp_SearchBoost_BehaviorSettings] bs\r\n        INNER JOIN {databaseOwner}[{objectQualifier}DnnSharp_SearchBoost_Behaviors] b\r\n            ON bs.BehaviorId = b.Id\r\n        OUTER APPLY\r\n        (\r\n            SELECT TOP (1)\r\n                pl.PortalName\r\n            FROM {databaseOwner}[{objectQualifier}PortalLocalization] pl\r\n            WHERE pl.PortalID = b.PortalId\r\n            ORDER BY\r\n                CASE WHEN pl.CultureCode = 'en-US' THEN 0 ELSE 1 END,\r\n                pl.CultureCode\r\n        ) pl\r\n    WHERE\r\n        (\r\n            bs.Name = 'InputTemplate'\r\n            AND bs.Value IN ('default', 'PageBuilderDefaultSearchBs3')\r\n        )\r\n        OR\r\n        (\r\n            bs.Name = 'Template'\r\n            AND bs.Value IN ('default', 'PageBuilderDefaultResultsBs3')\r\n        )\r\n    FOR JSON PATH\r\n) AS PAASysAlerts;",
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8125,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1745,
+            "Name": "OnError",
+            "Value": {
+              "Id": 2560,
+              "GlobalId": "77fb3f0e-9e3f-46a7-81a9-77cd526eb33b",
+              "Actions": [],
+              "IsInvalid": false
+            },
+            "ActionStackId": 2560,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8126,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1745,
+            "Name": "ShowErrors",
+            "Value": null,
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8127,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1745,
+            "Name": "DbConnector",
+            "Value": {
+              "Entry": "",
+              "Group": "",
+              "EntireGroup": false,
+              "Type": "Database",
+              "IsExpression": false,
+              "Expression": ""
+            },
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8128,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1745,
+            "Name": "BindTokens",
+            "Value": [
+              {
+                "name": "ConfigURL",
+                "value": "[ConfigURL]"
+              }
+            ],
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8129,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1745,
+            "Name": "OutputTokenName",
+            "Value": "AlertsJson",
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8130,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1745,
+            "Name": "ExtractColumns",
+            "Value": [],
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8131,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1745,
+            "Name": "UseTransactions",
+            "Value": true,
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          }
+        ],
+        "Parameters": {},
+        "Metadata": {},
+        "HasActionParameters": false
+      }
+    ],
+    "IsInvalid": false
+  },
+  "ActionStackId": 0,
+  "CreatedBy": -1,
+  "CreatedOn": "2026-05-06T11:45:10.757402+00:00",
+  "LastModifiedBy": -1,
+  "LastModifiedOn": "2026-05-06T11:45:10.757402+00:00",
+  "DiagramXML": null,
+  "IsCorrupted": false,
+  "NamespaceUid": "7c267b0c-9d16-4d75-a1b6-11276424627e"
+}
